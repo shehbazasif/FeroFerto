@@ -1,668 +1,297 @@
-<template>
-  <div class="min-h-screen bg-gradient-to-b from-white via-[#F9F5F1] to-white">
-    <!-- Page Header -->
-    <Navbar />
-    <section
-      class="mt-20 bg-gradient-to-b from-white to-[#F9F5F1] pt-12 pb-8 border-b border-orange-100"
-    >
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center">
-          <h1
-            class="text-5xl font-bold text-[#FF6D3B] uppercase tracking-wider"
-          >
-            About Us
-          </h1>
-          <h1
-            class="text-5xl md:text-6xl font-bold text-[#1A2744] mt-4 leading-tight"
-          >
-            Our Mission to Empower Riders
-          </h1>
-          <p
-            class="text-xl text-gray-600 mt-6 max-w-3xl mx-auto leading-relaxed"
-          >
-            FeroFerto is redefining the delivery gig economy by putting riders
-            at the center of everything we do. We believe independent couriers
-            deserve better tools, clearer compliance, and genuine support.
-          </p>
-        </div>
-      </div>
-    </section>
+<script setup lang="ts">
+useSeoMeta({
+  title: 'About | Fero Ferto',
+  description: 'Fero Ferto puts delivery riders at the centre: clearer compliance, better tools and genuine support. Meet the team and the values behind it.'
+})
 
-    <!-- Our Story Section -->
-    <section class="py-20">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid md:grid-cols-2 gap-16 items-center">
-          <!-- Image -->
-          <div class="order-2 md:order-1">
-            <div class="relative rounded-3xl overflow-hidden shadow-2xl h-96">
-              <img
-                src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=500&fit=crop"
-                alt="FeroFerto team collaboration"
-                class="w-full h-full object-cover"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-[#FF6D3B]/20 to-transparent"
-              ></div>
-            </div>
-          </div>
+const promises = [
+  { title: 'Built by people who understand the gig economy', text: 'Our team includes former riders and industry veterans.' },
+  { title: 'Focused on sustainability', text: 'We grow responsibly, investing profits back into rider support.' },
+  { title: 'Transparent operations', text: 'No hidden fees, no surprises. Riders always know where they stand.' }
+]
 
-          <!-- Content -->
-          <div class="order-1 md:order-2 space-y-6">
-            <div>
-              <h2 class="text-4xl font-bold text-[#1A2744] mb-6 leading-tight">
-                The FeroFerto Story
-              </h2>
-            </div>
+const values = [
+  { icon: 'i-lucide-target', title: 'Rider first', text: 'Every feature, policy and decision starts with one question: "Does this help our riders?" We advocate for their success, wellbeing and economic security.' },
+  { icon: 'i-lucide-zap', title: 'Speed and simplicity', text: 'We remove friction at every turn. Fast onboarding, clear communication and effortless platform management, without unnecessary complexity.' },
+  { icon: 'i-lucide-handshake', title: 'Trust and transparency', text: 'No hidden fees, no surprise requirements. We are honest about what we do and why, and build relationships through clear communication.' },
+  { icon: 'i-lucide-sprout', title: 'Continuous growth', text: 'We invest in tools, training and support so riders can grow their earnings, build their skills and have sustainable careers with us.' },
+  { icon: 'i-lucide-shield-check', title: 'Safety first', text: 'We prioritise the safety of our riders through insurance, dedicated support and fair working standards.' },
+  { icon: 'i-lucide-globe', title: 'Sustainable impact', text: 'We champion eco-friendly practices and encourage riders to make delivery choices that benefit their communities and the planet.' }
+]
 
-            <div class="space-y-4">
-              <p class="text-lg text-gray-700 leading-relaxed">
-                FeroFerto was born from frustration. Our founders spent years
-                watching talented delivery riders struggle with the same
-                obstacles: fragmented onboarding across multiple platforms,
-                unclear compliance requirements, and difficulty managing their
-                workload efficiently.
-              </p>
+const team = [
+  { name: 'Raja Shehzad Jamil', role: 'Founder & CEO', text: 'Former delivery operations manager with 8+ years in delivery platforms. Started as a rider to understand the pain points first-hand.' },
+  { name: 'Shehbaz Asif', role: 'HR and Documentation', text: 'Operations specialist with a background in HR tech and compliance. Passionate about fair employment practices.' },
+  { name: 'Ahmed', role: 'CTO', text: 'Develops strategy for business growth and manages the core platform that powers Fero Ferto\'s operations.' }
+]
 
-              <p class="text-lg text-gray-700 leading-relaxed">
-                In 2020, we asked ourselves: "What if we could be the bridge?"
-                What if we could handle all the administrative
-                complexity—verification, compliance, payroll, platform
-                coordination—so riders could focus entirely on earning and
-                growing their careers?
-              </p>
+const initials = (n: string) => n.split(' ').map(p => p[0]).slice(0, 2).join('')
 
-              <p class="text-lg text-gray-700 leading-relaxed">
-                That question became FeroFerto. Today, we serve 10,000+ active
-                riders across 50+ cities, partnering with EFOOD, Wolt, and other
-                major platforms. We've distributed over ₹50M in earnings to our
-                riders, with monthly transaction volumes exceeding 500,000
-                deliveries.
-              </p>
-
-              <p class="text-lg text-gray-700 leading-relaxed">
-                But our biggest achievement isn't a number—it's the trust riders
-                place in us. A 4.8★ satisfaction score means our community
-                believes we genuinely have their back.
-              </p>
-            </div>
-
-            <div className="pt-4 space-y-3">
-              <div className="flex items-start gap-3">
-                <span className="text-[#FF6D3B] text-2xl mt-1">✓</span>
-                <div>
-                  <h4 className="font-semibold text-gray-900">
-                    Built by People Who Understand the Gig Economy
-                  </h4>
-                  <p className="text-gray-600 text-sm">
-                    Our team includes former riders and industry veterans.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <span className="text-[#FF6D3B] text-2xl mt-1">✓</span>
-                <div>
-                  <h4 className="font-semibold text-gray-900">
-                    Focused on Sustainability
-                  </h4>
-                  <p className="text-gray-600 text-sm">
-                    We grow responsibly, investing profits back into rider
-                    support.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <span className="text-[#FF6D3B] text-2xl mt-1">✓</span>
-                <div>
-                  <h4 className="font-semibold text-gray-900">
-                    Transparent Operations
-                  </h4>
-                  <p className="text-gray-600 text-sm">
-                    No hidden fees, no surprises. Riders always know where they
-                    stand.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Core Values Section -->
-    <section class="py-20 bg-white">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-bold text-[#1A2744] mb-4">
-            Our Core Values
-          </h2>
-          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-            These principles guide every decision we make and shape who we are
-            as a company.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-          <!-- Rider First -->
-          <div
-            class="group p-8 rounded-2xl bg-gradient-to-br from-orange-50 to-white border border-orange-100 hover:shadow-xl transition"
-          >
-            <div
-              class="w-16 h-16 rounded-full bg-[#FF6D3B] flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition transform"
-            >
-              🎯
-            </div>
-            <h3 class="text-2xl font-bold text-[#1A2744] mb-3">Rider First</h3>
-            <p class="text-gray-700 leading-relaxed">
-              Every feature, policy, and decision starts with a single question:
-              "Does this help our riders?" We advocate for their success,
-              wellbeing, and economic security.
-            </p>
-          </div>
-
-          <!-- Speed & Simplicity -->
-          <div
-            class="group p-8 rounded-2xl bg-gradient-to-br from-orange-50 to-white border border-orange-100 hover:shadow-xl transition"
-          >
-            <div
-              class="w-16 h-16 rounded-full bg-[#FF6D3B] flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition transform"
-            >
-              ⚡
-            </div>
-            <h3 class="text-2xl font-bold text-[#1A2744] mb-3">
-              Speed & Simplicity
-            </h3>
-            <p class="text-gray-700 leading-relaxed">
-              We eliminate friction at every turn. Fast onboarding, clear
-              communication, effortless platform management—no unnecessary
-              complexity or confusion.
-            </p>
-          </div>
-
-          <!-- Trust & Transparency -->
-          <div
-            class="group p-8 rounded-2xl bg-gradient-to-br from-orange-50 to-white border border-orange-100 hover:shadow-xl transition"
-          >
-            <div
-              class="w-16 h-16 rounded-full bg-[#FF6D3B] flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition transform"
-            >
-              🤝
-            </div>
-            <h3 class="text-2xl font-bold text-[#1A2744] mb-3">
-              Trust & Transparency
-            </h3>
-            <p class="text-gray-700 leading-relaxed">
-              No hidden fees, no surprise requirements. We're honest about what
-              we do and why, building genuine relationships through transparent
-              communication.
-            </p>
-          </div>
-
-          <!-- Continuous Growth -->
-          <div
-            class="group p-8 rounded-2xl bg-gradient-to-br from-orange-50 to-white border border-orange-100 hover:shadow-xl transition"
-          >
-            <div
-              class="w-16 h-16 rounded-full bg-[#FF6D3B] flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition transform"
-            >
-              🌱
-            </div>
-            <h3 class="text-2xl font-bold text-[#1A2744] mb-3">
-              Continuous Growth
-            </h3>
-            <p class="text-gray-700 leading-relaxed">
-              We invest in tools, training, and support so riders can grow their
-              earnings, advance their skills, and build sustainable careers with
-              us.
-            </p>
-          </div>
-
-          <!-- Safety First -->
-          <div
-            class="group p-8 rounded-2xl bg-gradient-to-br from-orange-50 to-white border border-orange-100 hover:shadow-xl transition"
-          >
-            <div
-              class="w-16 h-16 rounded-full bg-[#FF6D3B] flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition transform"
-            >
-              🔒
-            </div>
-            <h3 class="text-2xl font-bold text-[#1A2744] mb-3">Safety First</h3>
-            <p class="text-gray-700 leading-relaxed">
-              We prioritize the safety and security of our riders through
-              comprehensive insurance, dedicated support systems, and fair
-              working standards.
-            </p>
-          </div>
-
-          <!-- Sustainable Impact -->
-          <div
-            class="group p-8 rounded-2xl bg-gradient-to-br from-orange-50 to-white border border-orange-100 hover:shadow-xl transition"
-          >
-            <div
-              class="w-16 h-16 rounded-full bg-[#FF6D3B] flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition transform"
-            >
-              🌍
-            </div>
-            <h3 class="text-2xl font-bold text-[#1A2744] mb-3">
-              Sustainable Impact
-            </h3>
-            <p class="text-gray-700 leading-relaxed">
-              We champion eco-friendly practices and encourage riders to make
-              sustainable delivery choices that benefit their communities and
-              our planet.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Impact & Achievements Section -->
-    <!-- <section
-      class="py-20 bg-gradient-to-r from-[#FF6D3B] to-[#FF8A5B] text-white"
-    >
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-bold mb-4">
-            Our Impact by Numbers
-          </h2>
-          <p class="text-xl opacity-90 max-w-2xl mx-auto">
-            Real metrics that demonstrate our commitment to rider empowerment
-            and platform success.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-4 gap-8">
-          <div
-            class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 text-center"
-          >
-            <div class="text-5xl md:text-6xl font-bold mb-3">10K+</div>
-            <p class="text-lg opacity-90">Active Riders</p>
-            <p class="text-sm opacity-75 mt-2">Across 50+ cities</p>
-          </div>
-
-          <div
-            class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 text-center"
-          >
-            <div class="text-5xl md:text-6xl font-bold mb-3">₹50M+</div>
-            <p class="text-lg opacity-90">Earnings Distributed</p>
-            <p class="text-sm opacity-75 mt-2">Direct to riders</p>
-          </div>
-
-          <div
-            class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 text-center"
-          >
-            <div class="text-5xl md:text-6xl font-bold mb-3">500K+</div>
-            <p class="text-lg opacity-90">Deliveries Monthly</p>
-            <p class="text-sm opacity-75 mt-2">Growing consistently</p>
-          </div>
-
-          <div
-            class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 text-center"
-          >
-            <div class="text-5xl md:text-6xl font-bold mb-3">4.8★</div>
-            <p class="text-lg opacity-90">Rider Satisfaction</p>
-            <p class="text-sm opacity-75 mt-2">Average rating</p>
-          </div>
-        </div>
-      </div>
-    </section> -->
-
-    <!-- Our Mission Statement Section -->
-    <section class="py-20 bg-white">
-      <div class="max-w-4xl mx-auto px-6 text-center">
-        <h2 class="text-4xl md:text-5xl font-bold text-[#1A2744] mb-8">
-          Our Mission
-        </h2>
-        <div
-          class="bg-gradient-to-br from-orange-50 to-white border-2 border-[#FF6D3B] rounded-3xl p-12"
-        >
-          <p
-            class="text-2xl md:text-3xl font-semibold text-[#1A2744] leading-relaxed"
-          >
-            To empower independent delivery riders with enterprise-grade tools,
-            transparent workflows, and genuine support—enabling them to earn
-            more, work smarter, and build sustainable careers.
-          </p>
-          <p class="text-lg text-gray-700 mt-6 leading-relaxed">
-            We believe the future of delivery is built on trust between riders
-            and platforms. By removing barriers and adding value, we're creating
-            an ecosystem where everyone wins.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Team Section -->
-    <section class="py-20 bg-gradient-to-b from-[#F9F5F1] to-white">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-bold text-[#1A2744] mb-4">
-            Our Team
-          </h2>
-          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-            A diverse group of founders, operators, and riders who understand
-            the gig economy from the ground up.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-          <!-- Team Member 1 -->
-          <div
-            class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition border border-gray-100"
-          >
-            <div
-              class="h-64 bg-gradient-to-br from-[#FF6D3B]/20 to-[#FF8A5B]/20 flex items-center justify-center"
-            >
-              <div
-                class="w-32 h-32 rounded-full bg-gradient-to-br from-[#FF6D3B] to-[#FF8A5B] flex items-center justify-center text-5xl"
-              ></div>
-            </div>
-            <div class="p-6 text-center">
-              <h3 class="text-xl font-bold text-[#1A2744] mb-1">
-                Raja Shehzad Jamil
-              </h3>
-              <p class="text-[#FF6D3B] font-semibold mb-3">founder & CEO</p>
-              <p class="text-gray-600 text-sm leading-relaxed">
-                Former Delivery Operations Manager with 8+ years in delivery
-                platforms. Started as a rider to understand the pain points
-                firsthand.
-              </p>
-            </div>
-          </div>
-
-          <!-- Team Member 2 -->
-          <div
-            class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition border border-gray-100"
-          >
-            <div
-              class="h-64 bg-gradient-to-br from-[#FF6D3B]/20 to-[#FF8A5B]/20 flex items-center justify-center"
-            >
-              <div
-                class="w-32 h-32 rounded-full bg-gradient-to-br from-[#FF8A5B] to-[#FFB380] flex items-center justify-center text-5xl"
-              ></div>
-            </div>
-            <div class="p-6 text-center">
-              <h3 class="text-xl font-bold text-[#1A2744] mb-1">
-                Shehbaz Asif
-              </h3>
-              <p class="text-[#FF6D3B] font-semibold mb-3">
-                HR and Documentation
-              </p>
-              <p class="text-gray-600 text-sm leading-relaxed">
-                Operations expert with background in HR tech and compliance.
-                Passionate about fair employment practices.
-              </p>
-            </div>
-          </div>
-
-          <!-- Team Member 3 -->
-          <div
-            class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition border border-gray-100"
-          >
-            <div
-              class="h-64 bg-gradient-to-br from-[#FF6D3B]/20 to-[#FF8A5B]/20 flex items-center justify-center"
-            >
-              <div
-                class="w-32 h-32 rounded-full bg-gradient-to-br from-[#FFB380] to-[#FFC7A3] flex items-center justify-center text-5xl"
-              ></div>
-            </div>
-            <div class="p-6 text-center">
-              <h3 class="text-xl font-bold text-[#1A2744] mb-1">Ahmed</h3>
-              <p class="text-[#FF6D3B] font-semibold mb-3">CTO</p>
-              <p class="text-gray-600 text-sm leading-relaxed">
-                Develope Strategy for business growth. And Manage core platform
-                that powers FeroFerto's operations.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="mt-16 p-8 rounded-2xl bg-orange-50 border border-orange-100 text-center"
-        >
-          <p class="text-lg text-gray-700 mb-4">
-            <strong
-              >Plus a team of 25+ riders, operators, and support
-              specialists</strong
-            >
-            who live and breathe our mission every day.
-          </p>
-          <p class="text-gray-600">
-            We're hiring! If you believe in empowering riders, we'd love to hear
-            from you.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- What Sets Us Apart Section -->
-    <section class="py-20 bg-white">
-      <div class="max-w-7xl mx-auto px-6">
-        <h2
-          class="text-4xl md:text-5xl font-bold text-[#1A2744] text-center mb-16"
-        >
-          What Sets Us Apart
-        </h2>
-
-        <div class="space-y-8">
-          <!-- USP 1 -->
-          <div class="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h3 class="text-3xl font-bold text-[#1A2744] mb-4">
-                Built by Riders, for Riders
-              </h3>
-              <p class="text-lg text-gray-700 leading-relaxed mb-4">
-                Our entire team, including executive leadership, has
-                ground-level experience in the delivery industry. We don't
-                hypothesize about rider needs—we live them.
-              </p>
-              <ul class="space-y-3">
-                <li class="flex items-center gap-3">
-                  <span class="text-[#FF6D3B] font-bold">✓</span>
-                  <span class="text-gray-700"
-                    >30%+ of team are or were active riders</span
-                  >
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="text-[#FF6D3B] font-bold">✓</span>
-                  <span class="text-gray-700"
-                    >We conduct weekly rider feedback sessions</span
-                  >
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="text-[#FF6D3B] font-bold">✓</span>
-                  <span class="text-gray-700"
-                    >Direct influence on product decisions</span
-                  >
-                </li>
-              </ul>
-            </div>
-            <div class="h-96 rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src="/images/built_for_riders.jpg"
-                alt="Collaborative team work"
-                class="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-
-          <!-- USP 2 -->
-          <div class="grid md:grid-cols-2 gap-12 items-center">
-            <div
-              class="h-96 rounded-2xl overflow-hidden shadow-lg order-2 md:order-1"
-            >
-              <img
-                src="/images/team_multifuntion.jpeg"
-                alt="Enterprise-grade technology"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <div class="order-1 md:order-2">
-              <h3 class="text-3xl font-bold text-[#1A2744] mb-4">
-                Enterprise-Grade Technology
-              </h3>
-              <p class="text-lg text-gray-700 leading-relaxed mb-4">
-                While our interface is simple, our backend is sophisticated. We
-                handle compliance, payroll, and multi-platform coordination at
-                scale.
-              </p>
-              <ul class="space-y-3">
-                <li class="flex items-center gap-3">
-                  <span class="text-[#FF6D3B] font-bold">✓</span>
-                  <span class="text-gray-700"
-                    >Real-time earnings tracking and payouts</span
-                  >
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="text-[#FF6D3B] font-bold">✓</span>
-                  <span class="text-gray-700"
-                    >Automated compliance document management</span
-                  >
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="text-[#FF6D3B] font-bold">✓</span>
-                  <span class="text-gray-700"
-                    >Seamless multi-platform synchronization</span
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- USP 3 -->
-          <div class="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h3 class="text-3xl font-bold text-[#1A2744] mb-4">
-                Genuine Commitment to Sustainability
-              </h3>
-              <p class="text-lg text-gray-700 leading-relaxed mb-4">
-                We're not here for a quick exit. We're building a company that
-                grows responsibly and reinvests in the rider community.
-              </p>
-              <ul class="space-y-3">
-                <li class="flex items-center gap-3">
-                  <span class="text-[#FF6D3B] font-bold">✓</span>
-                  <span class="text-gray-700"
-                    >Profits reinvested in product improvements</span
-                  >
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="text-[#FF6D3B] font-bold">✓</span>
-                  <span class="text-gray-700"
-                    >Annual benefits & welfare initiatives</span
-                  >
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="text-[#FF6D3B] font-bold">✓</span>
-                  <span class="text-gray-700"
-                    >Long-term vision, not short-term gains</span
-                  >
-                </li>
-              </ul>
-            </div>
-            <div class="h-96 rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src="/images/Bike Rider smilling.png"
-                alt="Sustainable practices"
-                class="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Partnership Section -->
-    <section class="py-20 bg-gradient-to-b from-[#F9F5F1] to-white">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-bold text-[#1A2744] mb-4">
-            Trusted by Industry Leaders
-          </h2>
-          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-            Major delivery platforms trust FeroFerto to supply qualified,
-            reliable riders at scale.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-8 items-center justify-center">
-          <div
-            class="bg-white rounded-xl border border-gray-200 p-8 text-center hover:shadow-lg transition"
-          >
-            <div class="text-4xl font-bold text-[#FF6D3B] mb-2">EFOOD</div>
-            <p class="text-gray-600">
-              Leading delivery platform in Southeast Europe
-            </p>
-          </div>
-          <div
-            class="bg-white rounded-xl border border-gray-200 p-8 text-center hover:shadow-lg transition"
-          >
-            <div class="text-4xl font-bold text-[#FF6D3B] mb-2">WOLT</div>
-            <p class="text-gray-600">Global food and goods delivery service</p>
-          </div>
-          <div
-            class="bg-white rounded-xl border border-gray-200 p-8 text-center hover:shadow-lg transition"
-          >
-            <div class="text-4xl font-bold text-[#FF6D3B] mb-2">+ Others</div>
-            <p class="text-gray-600">Growing partnerships across regions</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="py-20 bg-white">
-      <div class="max-w-4xl mx-auto px-6 text-center">
-        <div
-          class="bg-gradient-to-br from-orange-50 to-white border-2 border-[#FF6D3B] rounded-3xl p-12"
-        >
-          <h2 class="text-4xl md:text-5xl font-bold text-[#1A2744] mb-6">
-            Join Our Growing Community
-          </h2>
-          <p class="text-xl text-gray-700 mb-10 leading-relaxed">
-            Whether you're an independent rider looking to optimize your
-            earnings or a platform seeking reliable supply, FeroFerto is built
-            for you.
-          </p>
-          <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <button
-              class="px-10 py-4 bg-[#FF6D3B] text-white font-semibold rounded-full hover:bg-[#E85C2F] transition shadow-lg shadow-orange-200 text-lg"
-            >
-              <a href="/contact" class="text-white no-underline"
-                >Apply as Rider</a
-              >
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-    <AppFooter />
-  </div>
-</template>
-
-<script>
-export default {
-  name: "AboutUsPage",
-  data() {
-    return {
-      // Component data here
-    };
+const apart = [
+  {
+    title: 'Built by riders, for riders',
+    text: 'Our whole team, leadership included, has ground-level experience in the delivery industry. We don\'t guess at rider needs. We live them.',
+    points: ['30%+ of the team are or were active riders', 'Weekly rider feedback sessions', 'Direct influence on product decisions'],
+    img: '/images/built_for_riders.jpg',
+    alt: 'Fero Ferto team working together'
   },
-};
+  {
+    title: 'Enterprise-grade technology',
+    text: 'The interface is simple and the backend does the heavy lifting: compliance, payroll and multi-platform coordination at scale.',
+    points: ['Real-time earnings tracking and payouts', 'Automated compliance document management', 'Multi-platform synchronisation'],
+    img: '/images/team_multifuntion.jpeg',
+    alt: 'Fero Ferto operations team'
+  },
+  {
+    title: 'A genuine commitment to sustainability',
+    text: 'We are not here for a quick exit. We are building a company that grows responsibly and reinvests in the rider community.',
+    points: ['Profits reinvested in product improvements', 'Annual benefits and welfare initiatives', 'Long-term vision, not short-term gains'],
+    img: '',
+    alt: ''
+  }
+]
 </script>
 
-<style scoped>
-/* Smooth scroll behavior */
-html {
-  scroll-behavior: smooth;
-}
+<template>
+  <div>
+    <!-- Hero -->
+    <section class="mx-auto max-w-7xl px-4 pt-14 pb-20 sm:px-6 lg:pt-24">
+      <p
+        class="rise eyebrow"
+        style="--d:.05s"
+      >
+        About us
+      </p>
+      <h1
+        class="rise mt-5 max-w-4xl text-[2.6rem] leading-[1.04] font-semibold tracking-[-0.035em] text-highlighted sm:text-6xl"
+        style="--d:.15s"
+      >
+        Our mission is to empower <span class="text-muted">delivery riders.</span>
+      </h1>
+      <p
+        class="rise mt-6 max-w-2xl text-lg leading-relaxed text-muted"
+        style="--d:.3s"
+      >
+        Fero Ferto is redefining delivery work by putting riders at the centre of everything we do. We believe independent couriers deserve better tools, clearer compliance and genuine support.
+      </p>
+    </section>
 
-/* Responsive typography adjustments */
-@media (max-width: 768px) {
-  h1 {
-    @apply text-3xl;
-  }
-  h2 {
-    @apply text-2xl;
-  }
-}
-</style>
+    <!-- Story -->
+    <section class="border-y border-default bg-muted/60">
+      <div class="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:py-28">
+        <div v-reveal>
+          <p class="eyebrow">
+            The Fero Ferto story
+          </p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-[-0.03em] text-highlighted sm:text-4xl">
+            "What if we could be the bridge?"
+          </h2>
+        </div>
+        <div
+          v-reveal="120"
+          class="space-y-5 text-muted"
+        >
+          <p>
+            Fero Ferto was born from frustration. Our founders spent years watching talented delivery riders struggle with the same obstacles: fragmented onboarding across platforms, unclear compliance requirements, and difficulty managing their workload.
+          </p>
+          <p>
+            In 2020 we asked ourselves: what if we handled all the administrative work, from verification and compliance to payroll and platform coordination, so riders could focus on earning and growing their careers?
+          </p>
+          <p>
+            That question became Fero Ferto. Our biggest achievement isn't a number. It's the trust riders place in us.
+          </p>
+          <ul class="divide-y divide-default border-y border-default pt-1">
+            <li
+              v-for="p in promises"
+              :key="p.title"
+              class="flex gap-4 py-4"
+            >
+              <UIcon
+                name="i-lucide-check"
+                class="mt-0.5 size-5 shrink-0 text-primary"
+              />
+              <div>
+                <p class="font-medium text-highlighted">
+                  {{ p.title }}
+                </p>
+                <p class="mt-0.5 text-sm">
+                  {{ p.text }}
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
+      <div
+        v-reveal
+        class="max-w-2xl"
+      >
+        <p class="eyebrow">
+          Our core values
+        </p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-[-0.03em] text-highlighted sm:text-5xl">
+          The principles behind every decision.
+        </h2>
+      </div>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          v-for="(v, i) in values"
+          :key="v.title"
+          v-reveal="(i % 3) * 100"
+          class="panel p-7"
+        >
+          <span class="grid size-11 place-items-center rounded-xl border border-default">
+            <UIcon
+              :name="v.icon"
+              class="size-5 text-primary"
+            />
+          </span>
+          <h3 class="mt-5 text-lg font-semibold text-highlighted">
+            {{ v.title }}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            {{ v.text }}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission statement -->
+    <section class="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
+      <div
+        v-reveal
+        class="overflow-hidden rounded-3xl bg-inverted px-7 py-14 text-inverted sm:px-14 sm:py-20"
+      >
+        <p class="font-mono text-xs tracking-widest uppercase opacity-60">
+          Our mission
+        </p>
+        <p class="mt-5 max-w-4xl text-2xl leading-snug font-semibold tracking-tight sm:text-3xl">
+          To empower independent delivery riders with enterprise-grade tools, transparent workflows and genuine support, so they can earn more, work smarter and build sustainable careers.
+        </p>
+        <p class="mt-6 max-w-2xl opacity-70">
+          We believe the future of delivery is built on trust between riders and platforms. By removing barriers and adding value, we're creating an ecosystem where everyone wins.
+        </p>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="border-t border-default">
+      <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
+        <div class="grid gap-6 lg:grid-cols-2 lg:items-end">
+          <div v-reveal>
+            <p class="eyebrow">
+              Our team
+            </p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-[-0.03em] text-highlighted sm:text-5xl">
+              People who know delivery from the ground up.
+            </h2>
+          </div>
+          <p
+            v-reveal="120"
+            class="max-w-lg text-muted lg:justify-self-end"
+          >
+            Founders, operators and riders, plus a team of 25+ riders, operators and support specialists who live our mission every day.
+          </p>
+        </div>
+        <div class="mt-12 grid gap-4 md:grid-cols-3">
+          <div
+            v-for="(m, i) in team"
+            :key="m.name"
+            v-reveal="i * 100"
+            class="panel p-7"
+          >
+            <span class="grid size-14 place-items-center rounded-full bg-primary/10 text-lg font-semibold text-primary">
+              {{ initials(m.name) }}
+            </span>
+            <h3 class="mt-5 text-lg font-semibold text-highlighted">
+              {{ m.name }}
+            </h3>
+            <p class="font-mono text-xs tracking-wider text-primary uppercase">
+              {{ m.role }}
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              {{ m.text }}
+            </p>
+          </div>
+        </div>
+        <p
+          v-reveal
+          class="mt-8 text-muted"
+        >
+          We're hiring. If you believe in empowering riders,
+          <ULink
+            to="/contact?as=other"
+            class="font-medium text-highlighted underline underline-offset-4"
+          >we'd love to hear from you</ULink>.
+        </p>
+      </div>
+    </section>
+
+    <!-- What sets us apart -->
+    <section class="border-t border-default bg-muted/60">
+      <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
+        <div
+          v-reveal
+          class="max-w-2xl"
+        >
+          <p class="eyebrow">
+            What sets us apart
+          </p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-[-0.03em] text-highlighted sm:text-5xl">
+            Why riders and companies choose Fero Ferto.
+          </h2>
+        </div>
+        <div class="mt-14 space-y-16">
+          <div
+            v-for="(a, i) in apart"
+            :key="a.title"
+            v-reveal
+            class="grid items-center gap-10 lg:grid-cols-2"
+          >
+            <div :class="i % 2 === 1 ? 'lg:order-2' : ''">
+              <h3 class="text-2xl font-semibold tracking-tight text-highlighted">
+                {{ a.title }}
+              </h3>
+              <p class="mt-3 max-w-xl text-muted">
+                {{ a.text }}
+              </p>
+              <ul class="mt-6 space-y-3">
+                <li
+                  v-for="pt in a.points"
+                  :key="pt"
+                  class="flex items-center gap-3 text-sm text-highlighted"
+                >
+                  <UIcon
+                    name="i-lucide-check"
+                    class="size-4 shrink-0 text-primary"
+                  />
+                  {{ pt }}
+                </li>
+              </ul>
+            </div>
+            <img
+              v-if="a.img"
+              :src="a.img"
+              :alt="a.alt"
+              loading="lazy"
+              class="aspect-[4/3] w-full rounded-2xl border border-default object-cover"
+            >
+            <div
+              v-else
+              class="panel grid aspect-[4/3] place-items-center"
+            >
+              <UIcon
+                name="i-lucide-leaf"
+                class="size-16 text-primary/60"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
