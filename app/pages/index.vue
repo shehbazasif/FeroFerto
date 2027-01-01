@@ -155,7 +155,7 @@ const reasons = [
           v-reveal="120"
           class="max-w-lg text-muted lg:justify-self-end"
         >
-          Watch how a company's request and a rider's availability meet. Every step runs through Fero Ferto, so both sides always know where they stand.
+          See how a company's request and a rider's availability meet, step by step.
         </p>
       </div>
       <div

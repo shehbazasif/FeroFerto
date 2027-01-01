@@ -12,18 +12,20 @@ interface Step {
   right: Dir
   leftLabel?: string
   rightLabel?: string
+  /** Which side leads this step; on phones only that side is shown */
+  focus: 'rider' | 'company'
 }
 
 const steps: Step[] = [
-  { title: 'Company requests riders', text: 'A delivery company tells Fero Ferto the zone, the shifts and how many riders it needs. One request, no job ads.', hub: 'Request received', left: null, right: 'rev', rightLabel: 'Request' },
-  { title: 'Riders share availability', text: 'Riders in our network set the days, hours, areas and vehicle they can work with, from their phone.', hub: 'Checking rider profiles', left: 'fwd', right: null, leftLabel: 'Availability' },
-  { title: 'AI finds the best fit', text: 'Each rider is scored on availability, area, vehicle and track record. The company gets a shortlist, the rider gets an offer that fits.', hub: 'Matching', left: null, right: null },
-  { title: 'Fero Ferto holds the contract', text: 'The rider and the company each sign with Fero Ferto. We sit in the middle of the agreement, so neither side manages the other\'s paperwork.', hub: 'Contracts issued', left: 'rev', right: 'fwd', leftLabel: 'Contract', rightLabel: 'Agreement' },
-  { title: 'Shifts run every day', text: 'Riders get their schedule and check in. The company sees who is on shift, live, without a single phone call.', hub: 'Shifts scheduled', left: 'rev', right: 'fwd', leftLabel: 'Schedule', rightLabel: 'Live roster' },
-  { title: 'Hours, pay and feedback', text: 'Hours are recorded once and shared with both sides. Riders see their earnings, the company gets one clear weekly report.', hub: 'Hours recorded', left: 'both', right: 'both', leftLabel: 'Earnings', rightLabel: 'Report' }
+  { title: 'Company requests riders', text: 'A company tells us the zone, the shifts and how many riders it needs.', hub: 'Request received', left: null, right: 'rev', rightLabel: 'Request', focus: 'company' },
+  { title: 'Riders share availability', text: 'Riders set their days, hours, area and vehicle from their phone.', hub: 'Checking rider profiles', left: 'fwd', right: null, leftLabel: 'Availability', focus: 'rider' },
+  { title: 'AI finds the best fit', text: 'Our AI scores every rider and sends the company a shortlist.', hub: 'Matching', left: null, right: null, focus: 'company' },
+  { title: 'Fero Ferto holds the contract', text: 'Both sides sign with Fero Ferto, so nobody handles the other\'s paperwork.', hub: 'Contracts issued', left: 'rev', right: 'fwd', leftLabel: 'Contract', rightLabel: 'Agreement', focus: 'rider' },
+  { title: 'Shifts run every day', text: 'Riders check in, and the company sees who is on shift, live.', hub: 'Shifts scheduled', left: 'rev', right: 'fwd', leftLabel: 'Schedule', rightLabel: 'Live roster', focus: 'rider' },
+  { title: 'Hours, pay and feedback', text: 'Hours are logged once. Riders see their pay, the company gets one report.', hub: 'Hours recorded', left: 'both', right: 'both', leftLabel: 'Earnings', rightLabel: 'Report', focus: 'company' }
 ]
 
-const STEP_MS = 5600
+const STEP_MS = 3600
 const active = ref(0)
 const cycle = ref(0)
 const step = computed(() => steps[active.value]!)
@@ -41,6 +43,29 @@ function go(i: number) {
 }
 function next() {
   go(active.value + 1)
+}
+function prev() {
+  go(active.value - 1)
+}
+
+// Swipe left or right to change step
+let touchX = 0
+let touchY = 0
+function onTouchStart(e: TouchEvent) {
+  const t = e.touches[0]
+  if (!t) return
+  touchX = t.clientX
+  touchY = t.clientY
+}
+function onTouchEnd(e: TouchEvent) {
+  const t = e.changedTouches[0]
+  if (!t) return
+  const dx = t.clientX - touchX
+  const dy = t.clientY - touchY
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+    if (dx < 0) next()
+    else prev()
+  }
 }
 
 let io: IntersectionObserver | undefined
@@ -65,8 +90,10 @@ const roster = ['NP', 'EK', 'GM', 'MT', 'KD', 'DA']
 <template>
   <div
     ref="root"
-    class="relative flex flex-col gap-6"
+    class="relative flex touch-pan-y flex-col gap-6 select-none lg:select-auto"
     @focusin="hover = true"
+    @touchstart.passive="onTouchStart"
+    @touchend.passive="onTouchEnd"
     @focusout="hover = false"
   >
     <!-- Stage (below the steps on phones, so the explanation is read first) -->
@@ -79,7 +106,10 @@ const roster = ['NP', 'EK', 'GM', 'MT', 'KD', 'DA']
 
       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(56px,110px)_auto_minmax(56px,110px)_minmax(0,1fr)] items-center gap-0 lg:gap-0">
         <!-- Rider -->
-        <div class="mx-auto w-full max-w-[290px]">
+        <div
+          class="mx-auto w-full max-w-[290px]"
+          :class="step.focus === 'company' ? 'max-lg:hidden' : ''"
+        >
           <p class="mb-3 flex items-center gap-2 text-sm font-medium">
             <span class="size-2 rounded-full bg-primary" /> Rider
           </p>
@@ -298,7 +328,7 @@ const roster = ['NP', 'EK', 'GM', 'MT', 'KD', 'DA']
 
         <!-- Rider ↔ Fero Ferto -->
         <div
-          class="wf-track"
+          class="wf-track max-lg:hidden"
           :class="{ 'is-on': step.left }"
         >
           <span class="wf-line" />
@@ -328,14 +358,14 @@ const roster = ['NP', 'EK', 'GM', 'MT', 'KD', 'DA']
         </div>
 
         <!-- Fero Ferto -->
-        <div class="flex flex-col items-center gap-3 px-2">
-          <div class="relative grid size-24 place-items-center">
+        <div class="flex items-center gap-3 px-2 max-lg:order-first max-lg:mb-4 lg:flex-col">
+          <div class="relative grid size-14 place-items-center lg:size-24">
             <span class="pulse-ring absolute inset-0 rounded-full border border-accented" />
             <span
               class="absolute inset-1 rounded-full border border-dashed transition-colors duration-500"
               :class="active === 2 ? 'border-primary spin-slow' : 'border-accented'"
             />
-            <span class="relative grid size-16 place-items-center rounded-2xl bg-inverted text-inverted shadow-lg">
+            <span class="relative grid size-10 place-items-center rounded-xl bg-inverted text-inverted shadow-lg lg:size-16 lg:rounded-2xl">
               <svg
                 width="30"
                 height="18"
@@ -372,7 +402,7 @@ const roster = ['NP', 'EK', 'GM', 'MT', 'KD', 'DA']
               </svg>
             </span>
           </div>
-          <div class="text-center">
+          <div class="lg:text-center">
             <p class="text-sm font-semibold">
               Fero Ferto
             </p>
@@ -410,7 +440,7 @@ const roster = ['NP', 'EK', 'GM', 'MT', 'KD', 'DA']
 
         <!-- Fero Ferto ↔ Company -->
         <div
-          class="wf-track"
+          class="wf-track max-lg:hidden"
           :class="{ 'is-on': step.right }"
         >
           <span class="wf-line" />
@@ -440,7 +470,10 @@ const roster = ['NP', 'EK', 'GM', 'MT', 'KD', 'DA']
         </div>
 
         <!-- Company -->
-        <div class="mx-auto w-full max-w-[320px]">
+        <div
+          class="mx-auto w-full max-w-[320px]"
+          :class="step.focus === 'rider' ? 'max-lg:hidden' : ''"
+        >
           <p class="mb-3 flex items-center gap-2 text-sm font-medium">
             <span class="size-2 rounded-full bg-secondary" /> Delivery company
           </p>
@@ -706,7 +739,7 @@ const roster = ['NP', 'EK', 'GM', 'MT', 'KD', 'DA']
         >
           <div
             :key="active"
-            class="min-h-[6.5rem] flex-1"
+            class="min-h-[4rem] flex-1"
             aria-live="polite"
           >
             <p class="font-semibold md:hidden">
