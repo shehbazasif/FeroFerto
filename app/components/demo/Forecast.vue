@@ -27,16 +27,13 @@ const suggested = computed(() => hourSlots.map(h => ({ label: h.label, value: h.
 </script>
 
 <template>
-  <section class="space-y-5">
+  <section class="space-y-4">
     <header class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2">
-          <UIcon
-            name="i-lucide-chart-line"
-            class="text-primary"
-          />Demand forecasting
+        <h2 class="text-xl font-semibold tracking-tight text-highlighted">
+          Demand forecasting
         </h2>
-        <p class="text-muted text-sm mt-1">
+        <p class="mt-1 max-w-2xl text-sm text-muted">
           How many riders each delivery company will need, before the rush starts. Simulated demo predictions — not live production forecasts.
         </p>
       </div>
@@ -79,23 +76,23 @@ const suggested = computed(() => hourSlots.map(h => ({ label: h.label, value: h.
 
     <div class="panel p-5">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <p class="font-semibold">
+        <p class="font-semibold text-highlighted">
           Riders needed vs riders available
         </p>
-        <div class="inline-flex rounded-lg border border-default p-0.5">
+        <div class="inline-flex rounded-full bg-muted p-1">
           <button
-            class="px-3 py-1.5 rounded-md text-xs font-mono"
-            :class="horizons === 'days' ? 'bg-primary/15 text-primary' : 'text-muted hover:text-default'"
+            class="cursor-pointer rounded-full px-3.5 py-1 text-xs font-medium transition"
+            :class="horizons === 'days' ? 'bg-default text-highlighted shadow-sm' : 'text-muted hover:text-highlighted'"
             @click="horizons = 'days'"
           >
-            NEXT 7 DAYS
+            Next 7 days
           </button>
           <button
-            class="px-3 py-1.5 rounded-md text-xs font-mono"
-            :class="horizons === 'hours' ? 'bg-primary/15 text-primary' : 'text-muted hover:text-default'"
+            class="cursor-pointer rounded-full px-3.5 py-1 text-xs font-medium transition"
+            :class="horizons === 'hours' ? 'bg-default text-highlighted shadow-sm' : 'text-muted hover:text-highlighted'"
             @click="horizons = 'hours'"
           >
-            BY HOUR SLOT
+            By hour slot
           </button>
         </div>
       </div>
@@ -117,7 +114,7 @@ const suggested = computed(() => hourSlots.map(h => ({ label: h.label, value: h.
             :class="d.demand > d.capacity ? 'border-amber-400/30' : 'border-default'"
           >
             <div class="flex items-center justify-between">
-              <p class="font-semibold">
+              <p class="font-semibold text-highlighted">
                 {{ d.day }} <span class="text-muted font-normal text-xs">({{ d.label }})</span>
               </p>
               <span

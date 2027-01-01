@@ -1,36 +1,43 @@
 <script setup lang="ts">
 const props = defineProps<{
-  items: { label: string, value: number }[]
+  items: { label: string, value: number, isCurrent?: boolean }[]
   height?: number
   accent?: string
 }>()
 
 const max = computed(() => Math.max(...props.items.map(i => i.value), 1))
+const hasCurrent = computed(() => props.items.some(i => i.isCurrent))
 </script>
 
 <template>
   <div class="space-y-2">
     <div
-      class="flex items-end gap-1.5"
+      class="flex items-end gap-1 sm:gap-1.5"
       :style="{ height: (height || 120) + 'px' }"
     >
       <div
         v-for="(item, i) in items"
         :key="item.label"
-        class="flex-1 flex items-end justify-center h-full"
+        class="group relative flex h-full flex-1 items-end justify-center"
       >
+        <span
+          class="pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-full rounded-md bg-inverted px-1.5 py-0.5 text-[11px] font-medium text-inverted opacity-0 transition group-hover:opacity-100"
+          :class="item.isCurrent ? 'opacity-100' : ''"
+        >{{ item.value }}</span>
         <div
-          class="w-full rounded-t bg-secondary grow"
-          :style="{ 'height': (item.value / max) * 100 + '%', '--d': 0.3 + i * 0.05 + 's' }"
+          class="grow w-full rounded-md transition-colors"
+          :class="item.isCurrent ? 'bg-primary' : hasCurrent ? 'bg-secondary/25 group-hover:bg-secondary/50' : 'bg-secondary/70 group-hover:bg-secondary'"
+          :style="{ 'height': Math.max(4, (item.value / max) * 100) + '%', '--d': 0.2 + i * 0.04 + 's' }"
           :title="`${item.label}: ${item.value}`"
         />
       </div>
     </div>
-    <div class="flex gap-1.5">
+    <div class="flex gap-1 sm:gap-1.5">
       <span
         v-for="item in items"
         :key="item.label"
-        class="flex-1 text-center text-[10px] font-mono text-muted truncate"
+        class="flex-1 truncate text-center text-[10px] tabular-nums"
+        :class="item.isCurrent ? 'font-semibold text-primary' : 'text-muted'"
       >{{ item.label }}</span>
     </div>
   </div>

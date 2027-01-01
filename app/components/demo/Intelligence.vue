@@ -44,22 +44,19 @@ const heatLegend = [
 </script>
 
 <template>
-  <section class="space-y-5">
+  <section class="space-y-4">
     <header>
-      <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2">
-        <UIcon
-          name="i-lucide-brain-circuit"
-          class="text-primary"
-        />Workforce intelligence
+      <h2 class="text-xl font-semibold tracking-tight text-highlighted">
+        Workforce intelligence
       </h2>
-      <p class="text-muted text-sm mt-1">
+      <p class="mt-1 max-w-2xl text-sm text-muted">
         How the rider network actually works: patterns, workload spread, utilization and performance — derived from the fictional demo dataset.
       </p>
     </header>
 
     <div class="panel p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <p class="font-semibold">
+        <p class="font-semibold text-highlighted">
           Working patterns — delivery pressure by weekday & hour
         </p>
         <div class="flex items-center gap-2 text-[10px] font-mono text-muted">
@@ -108,7 +105,7 @@ const heatLegend = [
 
     <div class="grid lg:grid-cols-2 gap-4">
       <div class="panel p-5">
-        <p class="font-semibold mb-4">
+        <p class="mb-4 font-semibold text-highlighted">
           Workload distribution
         </p>
         <DemoChartBars
@@ -121,7 +118,7 @@ const heatLegend = [
       </div>
 
       <div class="panel p-5">
-        <p class="font-semibold mb-4">
+        <p class="mb-4 font-semibold text-highlighted">
           Utilization by zone
         </p>
         <div class="space-y-3">
@@ -148,7 +145,7 @@ const heatLegend = [
     </div>
 
     <div class="panel p-5">
-      <p class="font-semibold mb-4">
+      <p class="mb-4 font-semibold text-highlighted">
         Performance trend — last 8 weeks
       </p>
       <DemoChartLine

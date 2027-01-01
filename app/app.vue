@@ -48,6 +48,8 @@ const footerColumns = [
   }
 ]
 
+const bookingUrl = 'https://rantevou.feroferto.com/book/fero-ferto'
+
 const items = computed(() => [
   { label: 'Home', to: '/', active: route.path === '/' },
   { label: 'How it works', to: '/how-it-works', active: route.path.startsWith('/how-it-works') },
@@ -80,10 +82,11 @@ const items = computed(() => [
       <template #right>
         <UColorModeButton />
         <UButton
-          to="/demo"
-          label="Request a demo"
+          :to="bookingUrl"
+          target="_blank"
+          label="Book appointment"
+          icon="i-lucide-calendar-check"
           class="hidden sm:inline-flex"
-          trailing-icon="i-lucide-arrow-right"
         />
       </template>
 
@@ -93,6 +96,25 @@ const items = computed(() => [
           orientation="vertical"
           class="-mx-2.5"
         />
+        <div class="mt-6 grid gap-3 border-t border-default pt-6">
+          <UButton
+            :to="bookingUrl"
+            target="_blank"
+            size="lg"
+            block
+            label="Book appointment"
+            icon="i-lucide-calendar-check"
+          />
+          <UButton
+            to="/demo"
+            size="lg"
+            block
+            color="neutral"
+            variant="outline"
+            label="Open the live demo"
+            icon="i-lucide-monitor-play"
+          />
+        </div>
       </template>
     </UHeader>
 

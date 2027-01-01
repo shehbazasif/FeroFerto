@@ -59,15 +59,12 @@ function bar(r: DemoRider) {
 </script>
 
 <template>
-  <section class="space-y-5">
+  <section class="space-y-4">
     <header>
-      <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2">
-        <UIcon
-          name="i-lucide-users"
-          class="text-primary"
-        />Rider management
+      <h2 class="text-xl font-semibold tracking-tight text-highlighted">
+        Rider management
       </h2>
-      <p class="text-muted text-sm mt-1">
+      <p class="mt-1 max-w-2xl text-sm text-muted">
         Fictional rider profiles. Search, filter and open a profile to see availability, workload and performance.
       </p>
     </header>
@@ -266,7 +263,7 @@ function bar(r: DemoRider) {
             <p class="text-[10px] font-mono text-muted uppercase">
               Rating
             </p>
-            <p class="font-semibold">
+            <p class="font-semibold text-highlighted">
               <UIcon
                 name="i-lucide-star"
                 class="inline size-4 text-yellow-400"
@@ -285,7 +282,7 @@ function bar(r: DemoRider) {
             <p class="text-[10px] font-mono text-muted uppercase">
               Assignments
             </p>
-            <p class="font-semibold">
+            <p class="font-semibold text-highlighted">
               {{ selected.assignmentsMonth }} <span class="text-muted text-xs">this month</span>
             </p>
           </div>

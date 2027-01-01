@@ -84,16 +84,13 @@ function ask(text: string) {
 </script>
 
 <template>
-  <section class="space-y-5">
+  <section class="space-y-4">
     <header class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2">
-          <UIcon
-            name="i-lucide-message-circle-question"
-            class="text-primary"
-          />AI business assistant
+        <h2 class="text-xl font-semibold tracking-tight text-highlighted">
+          AI business assistant
         </h2>
-        <p class="text-muted text-sm mt-1">
+        <p class="mt-1 max-w-2xl text-sm text-muted">
           Ask about your workforce in plain language. The demo answers from the fictional dataset.
         </p>
       </div>

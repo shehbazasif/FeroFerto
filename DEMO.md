@@ -28,9 +28,8 @@ Production build: `npm run build && npm run preview` → same `/demo` route.
 
 | Entry point | Path |
 | --- | --- |
-| Header button **"Request a demo"** | `/demo` |
+| Mobile menu button **"Open the live demo"** | `/demo` |
 | Navbar item **"Live demo"** | `/demo` |
-| Home hero button **"Open the live demo"** | `/demo` |
 | Contact page banner **"Open the live demo"** | `/demo` |
 
 ## The six demo sections (`/demo`)

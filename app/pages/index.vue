@@ -58,7 +58,7 @@ const reasons = [
           Fero Ferto sits between delivery riders and delivery companies. Our AI matches each rider to work that fits, each company to riders it can rely on, and we manage the agreement for both sides.
         </p>
         <div
-          class="rise mt-9 flex flex-wrap items-center gap-3"
+          class="rise mt-9 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center"
           style="--d:.45s"
         >
           <UButton
@@ -66,6 +66,7 @@ const reasons = [
             size="xl"
             label="I need riders"
             trailing-icon="i-lucide-arrow-right"
+            class="justify-center"
           />
           <UButton
             to="/riders"
@@ -73,22 +74,8 @@ const reasons = [
             label="I want to ride"
             color="neutral"
             variant="outline"
+            class="justify-center"
           />
-          <UButton
-            to="https://rantevou.feroferto.com/book/fero-ferto"
-            target="_blank"
-            size="xl"
-            label="Book appointment"
-            icon="i-lucide-calendar-check"
-            color="neutral"
-            variant="soft"
-          />
-          <ULink
-            to="/demo"
-            class="ml-1 text-sm text-muted underline-offset-4 hover:text-highlighted hover:underline"
-          >
-            or open the live demo
-          </ULink>
         </div>
       </div>
       <div

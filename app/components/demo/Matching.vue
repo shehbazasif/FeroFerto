@@ -50,15 +50,12 @@ function zoneBadge(r: DemoRider) {
 </script>
 
 <template>
-  <section class="space-y-5">
+  <section class="space-y-4">
     <header>
-      <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2">
-        <UIcon
-          name="i-lucide-git-merge"
-          class="text-primary"
-        />Smart rider matching
+      <h2 class="text-xl font-semibold tracking-tight text-highlighted">
+        Smart rider matching
       </h2>
-      <p class="text-muted text-sm mt-1">
+      <p class="mt-1 max-w-2xl text-sm text-muted">
         Hire from the Fero Ferto network: your company states a staffing requirement and the demo recommends riders with a clear, explainable score — a transparent demo algorithm, not a live AI model.
       </p>
     </header>
