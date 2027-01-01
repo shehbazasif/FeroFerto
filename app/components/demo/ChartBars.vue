@@ -20,16 +20,21 @@ const hasCurrent = computed(() => props.items.some(i => i.isCurrent))
         :key="item.label"
         class="group relative flex h-full flex-1 items-end justify-center"
       >
-        <span
-          class="pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-full rounded-md bg-inverted px-1.5 py-0.5 text-[11px] font-medium text-inverted opacity-0 transition group-hover:opacity-100"
-          :class="item.isCurrent ? 'opacity-100' : ''"
-        >{{ item.value }}</span>
         <div
-          class="grow w-full rounded-md transition-colors"
-          :class="item.isCurrent ? 'bg-primary' : hasCurrent ? 'bg-secondary/25 group-hover:bg-secondary/50' : 'bg-secondary/70 group-hover:bg-secondary'"
-          :style="{ 'height': Math.max(4, (item.value / max) * 100) + '%', '--d': 0.2 + i * 0.04 + 's' }"
-          :title="`${item.label}: ${item.value}`"
-        />
+          class="relative w-full"
+          :style="{ height: Math.max(4, (item.value / max) * 100) + '%' }"
+        >
+          <span
+            class="pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 rounded-md bg-inverted px-1.5 py-0.5 text-[11px] font-medium text-inverted opacity-0 transition group-hover:opacity-100"
+            :class="item.isCurrent ? 'opacity-100' : ''"
+          >{{ item.value }}</span>
+          <div
+            class="grow h-full w-full rounded-md transition-colors"
+            :class="item.isCurrent ? 'bg-primary' : hasCurrent ? 'bg-secondary/25 group-hover:bg-secondary/50' : 'bg-secondary/70 group-hover:bg-secondary'"
+            :style="{ '--d': 0.2 + i * 0.04 + 's' }"
+            :title="`${item.label}: ${item.value}`"
+          />
+        </div>
       </div>
     </div>
     <div class="flex gap-1 sm:gap-1.5">

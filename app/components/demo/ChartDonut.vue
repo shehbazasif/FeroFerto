@@ -23,7 +23,7 @@ const circles = computed(() => {
 </script>
 
 <template>
-  <div class="flex items-center gap-5">
+  <div class="flex flex-wrap items-center gap-5">
     <div class="relative shrink-0">
       <svg
         :viewBox="'0 0 42 42'"
@@ -61,7 +61,7 @@ const circles = computed(() => {
         </div>
       </div>
     </div>
-    <ul class="space-y-1.5 text-sm">
+    <ul class="min-w-40 flex-1 space-y-1.5 text-sm">
       <li
         v-for="c in circles"
         :key="'l' + c.id"

@@ -25,10 +25,10 @@
       <span
         v-if="trend"
         class="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-xs font-medium"
-        :class="trendUp === false ? 'bg-error/10 text-error' : 'bg-success/10 text-success'"
+        :class="trendDown ? 'bg-error/10 text-error' : 'bg-success/10 text-success'"
       >
         <UIcon
-          :name="trendUp === false ? 'i-lucide-arrow-down-right' : 'i-lucide-arrow-up-right'"
+          :name="trendDown ? 'i-lucide-arrow-down-right' : 'i-lucide-arrow-up-right'"
           class="size-3"
         />
         {{ trend }}
@@ -52,7 +52,7 @@ const props = defineProps<{
   sub?: string
   accent?: string
   trend?: string
-  trendUp?: boolean
+  trendDown?: boolean
   tone?: 'brand' | 'ink' | 'success' | 'neutral'
 }>()
 
