@@ -74,6 +74,15 @@ const reasons = [
             color="neutral"
             variant="outline"
           />
+          <UButton
+            to="https://rantevou.feroferto.com/book/fero-ferto"
+            target="_blank"
+            size="xl"
+            label="Book appointment"
+            icon="i-lucide-calendar-check"
+            color="neutral"
+            variant="soft"
+          />
           <ULink
             to="/demo"
             class="ml-1 text-sm text-muted underline-offset-4 hover:text-highlighted hover:underline"
